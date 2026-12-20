@@ -9,7 +9,7 @@ const GREEN = "#2f7a45";
 function Sparkle({ x, y, s = 1, fill = AMBER }: { x: number; y: number; s?: number; fill?: string }) {
   return (
     <path
-      d={`M${x} ${y - 6 * s}l${1.6 * s} ${4.4 * s} ${4.4 * s} ${1.6 * s}-${4.4 * s} ${1.6 * s}-${1.6 * s} ${4.4 * s}-${1.6 * s}-${4.4 * s}-${1.6 * s} ${4.4 * s}-${1.6 * s}Z`}
+      d={`M${x} ${y - 6 * s}l${1.6 * s} ${4.4 * s} ${4.4 * s} ${1.6 * s}-${4.4 * s} ${1.6 * s}-${1.6 * s} ${4.4 * s}-${1.6 * s}-${4.4 * s}-${4.4 * s}-${1.6 * s} ${4.4 * s}-${1.6 * s}Z`}
       fill={fill}
     />
   );
@@ -19,7 +19,6 @@ function ArtFrame({ children }: { children: ReactNode }) {
   return (
     <svg viewBox="0 0 220 150" fill="none" className="h-full w-full" aria-hidden="true">
       <ellipse cx="110" cy="134" rx="82" ry="8" fill={INK} opacity="0.07" />
-      <circle cx="110" cy="134" rx="82" ry="8" fill={INK} opacity="0.07" />
       <circle cx="110" cy="76" r="62" fill={PAPER} />
       <circle cx="110" cy="76" r="62" stroke={AMBER} strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="3 7" />
       {children}
@@ -85,7 +84,7 @@ function AvatarBubble({ x = 148, y = 42 }: { x?: number; y?: number }) {
     <g transform={`translate(${x} ${y})`}>
       <circle cx="22" cy="22" r="22" fill={CREAM} stroke={INK} strokeWidth="2.5" />
       <circle cx="22" cy="17" r="7" fill={AMBER} stroke={INK} strokeWidth="2" />
-      <path d="M9 38c1.5-8 6.5-11 13-11" fill={AMBER} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M9 38c1.5-8 6.5-11 13-11s11.5 3 13 11" fill={AMBER} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
     </g>
   );
 }
@@ -141,7 +140,7 @@ export function Illustration({
           <rect x="40" y="16" width="9" height="34" rx="2.5" fill={INK} />
         </g>
         <g transform="translate(152 48)">
-          <circle cx="18" cy="18" r="18" fill={AMBER} stroke={INK} strokeWidth="2" />
+          <circle cx="18" cy="18" r="18" fill={AMBER} stroke={INK} strokeWidth="2.5" />
           <circle cx="18" cy="18" r="10" stroke={INK} strokeWidth="2" strokeDasharray="2.5 4" />
         </g>
         <Sparkle x={184} y={104} s={0.8} />
@@ -267,13 +266,10 @@ const SERVICE_PATHS: Record<ServiceKind, ReactNode> = {
     </>
   ),
   tooth: (
-    <path d="M12 5.2c-2-1.4-7-1.6-7 3.3 0 3.4 1.6 5 2.2 8 .5 2.6 1 4.5 2.5 4.5 1.6 0 1.3-4 2.3-4s.7 4 2.3 4c1.5 0 1.3-4 2.3 4c1.5 0 2-1.9 2.5-4.5.6-3 2.2-4.6 2.2-8 0-4.9-5-4.7-7-3.3Z" />
-  ),
-  tooth: (
     <path d="M12 5.2c-2-1.4-7-1.6-7 3.3 0 3.4 1.6 5 2.2 8 .5 2.6 1 4.5 2.5 4.5 1.6 0 1.3-4 2.3-4s.7 4 2.3 4c1.5 0 2-1.9 2.5-4.5.6-3 2.2-4.6 2.2-8 0-4.9-5-4.7-7-3.3Z" />
   ),
   sparkle: (
-    <path d="M12 3l2 5.8 5.8 2-5.8 2L12 19l-2-6.2L4 10.8l6-2L12 3ZM18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-.8-2.2-.8 2.2-.8" />
+    <path d="M12 3l2 5.8 5.8 2-5.8 2L12 19l-2-6.2L4 10.8l6-2L12 3ZM18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
   ),
   wrench: (
     <path d="M14.5 6.5a4.2 4.2 0 0 0-5.4 5.4L4 17l3 3 5.1-5.1a4.2 4.2 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z" />
@@ -291,20 +287,7 @@ const SERVICE_PATHS: Record<ServiceKind, ReactNode> = {
       <ellipse cx="14.4" cy="6.4" rx="2" ry="2.6" />
       <ellipse cx="18" cy="10.2" rx="2" ry="2.6" />
       <path d="M12.2 11.5c2.6 0 5.3 3 5.3 5.6 0 1.8-1.4 2.7-3 2.7-1 0-1.6-.5-2.3-.5s-1.3.5-2.3.5c-1.6 0-3-.9-3-2.7 0-2.6 2.7-5.6 5.3-5.6Z" />
-  ),
-  book: (
-    <>
-      <path d="M4 5.5A2 2 0 0 1 6 3.5h13V19H6a2 2 0 0 0-2 2V5.5Z" />
-      <path d="M4 21a2 2 0 0 0 2 2h13v-4M8 8h7M8 11.5h5" />
     </>
-  ),
-  paw: (
-    <>
-      <ellipse cx="6.2" cy="10" rx="2" ry="2.6" />
-      <ellipse cx="10" cy="6.2" rx="2" ry="2.6" />
-      <ellipse cx="14.4" cy="6.4" rx="2" ry="2.6" />
-      <ellipse cx="18" cy="10.2" rx="2" ry="2.6" />
-      <path d="M12.2 11.5c2.6 0 5.3 3 5.3 5.6 0 1.8-1.4 2.7-3 2.7-1 0-1.6-.5-2.3-.5s-1.3.5-2.3.5c-1.6 0-3-.9-3-2.7 0-2.6 2.7-5.6 5.3-5.6Z" />
   ),
   car: (
     <>
@@ -316,7 +299,7 @@ const SERVICE_PATHS: Record<ServiceKind, ReactNode> = {
   ),
   leaf: (
     <>
-      <path d="M19.5 4.5C11 4.5 5 8.6 5 14.4c0 2.1 1.6 4.6 4.6 4.6c5.9 0 9.9-6 9.9-14.5Z" />
+      <path d="M19.5 4.5C11 4.5 5 8.6 5 14.4c0 2.1 1.6 4.6 4.6 4.6 5.9 0 9.9-6 9.9-14.5Z" />
       <path d="M4.5 19.5c2.5-4.5 6-7.5 10.5-10" />
     </>
   ),
@@ -363,3 +346,4 @@ export function ServiceIcon({
     </svg>
   );
 }
+

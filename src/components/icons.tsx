@@ -88,7 +88,7 @@ const PATHS: Record<IconName, ReactNode> = {
   external: (
     <>
       <path d="M14 4h6v6M20 4l-9 9" />
-      <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1H7a1 1 0 0 1 1-1h5" />
+      <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
     </>
   ),
   search: (
@@ -112,7 +112,7 @@ const PATHS: Record<IconName, ReactNode> = {
   ),
   receipt: (
     <>
-      <path d="M6 3h12v18l-3-2-3 2-3 2-3 2V3Z" />
+      <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
       <path d="M9 8h6M9 12h6" />
     </>
   ),
